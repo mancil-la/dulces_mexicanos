@@ -1,0 +1,14 @@
+RewriteEngine On
+DirectoryIndex index.html
+
+# Forzar que la raiz del dominio cargue la landing principal
+RewriteRule ^$ index.html [L]
+
+# Forzar HTTPS (Descomentar cuando el AutoSSL termine y tengas el candado verde)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Si la API se llama directo desde /api/...
+RewriteRule ^api/(.*)$ api/index.php?request=$1 [QSA,NC,L]
+
+# Opcional: Para el frontend (si se sirve desde la raíz) se pueden añadir reglas de caché o gzip aquí

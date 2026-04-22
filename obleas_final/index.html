@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obleas & Botanas | Dulce Tradicion</title>
+    <meta name="description"
+        content="Catalogo de obleas, dulces y botanas mexicanas. Pide por WhatsApp y descubre nuestro sabor tradicional.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --choco: #5a2a15;
+            --caramelo: #b85a20;
+            --miel: #f7b731;
+            --durazno: #ffd3a3;
+            --crema: #fff7ed;
+            --fresa: #d9534f;
+            --verde-hoja: #4f7f3d;
+            --text: #32190d;
+            --text-soft: #6f4a2d;
+            --shadow: rgba(90, 42, 21, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at 10% 15%, rgba(247, 183, 49, 0.45), transparent 30%),
+                radial-gradient(circle at 90% 20%, rgba(217, 83, 79, 0.28), transparent 28%),
+                linear-gradient(160deg, #fff6e8 0%, #ffefd8 45%, #ffe2c0 100%);
+            min-height: 100vh;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Baloo 2', cursive;
+            letter-spacing: 0.4px;
+        }
+
+        .navbar {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 5%;
+            background: rgba(255, 248, 235, 0.86);
+            border-bottom: 1px solid rgba(184, 90, 32, 0.18);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--choco);
+        }
+
+        .logo i {
+            color: var(--caramelo);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.6rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-soft);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--caramelo);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .mobile-nav-toggle {
+            display: none;
+            width: 2.45rem;
+            height: 2.45rem;
+            border: 1px solid rgba(184, 90, 32, 0.26);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.75);
+            color: var(--text-soft);
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            cursor: pointer;
+        }
+
+        .btn {
+            border: 0;
+            border-radius: 999px;
+            padding: 0.78rem 1.25rem;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-main {
+            color: #fff;
+            background: linear-gradient(135deg, #c35425, #e67e22);
+            box-shadow: 0 8px 18px rgba(195, 84, 37, 0.3);
+        }
+
+        .btn-main:hover {
+            box-shadow: 0 10px 24px rgba(195, 84, 37, 0.38);
+        }
+
+        .btn-soft {
+            color: var(--caramelo);
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(184, 90, 32, 0.2);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 8rem 5% 4.5rem;
+            text-align: center;
+            background:
+                linear-gradient(rgba(90, 42, 21, 0.58), rgba(90, 42, 21, 0.58)),
+                url('assets/obleas header.png') center/cover no-repeat;
+            color: #fffaf2;
+        }
+
+        .hero-content {
+            max-width: 920px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 233, 201, 0.2);
+            color: #ffe1b3;
+            border: 1px solid rgba(255, 233, 201, 0.45);
+            border-radius: 999px;
+            padding: 0.45rem 0.9rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 8vw, 4.9rem);
+            line-height: 1.06;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            color: #ffd48d;
+        }
+
+        .hero p {
+            font-size: 1.13rem;
+            line-height: 1.7;
+            max-width: 720px;
+            margin: 0 auto 1.8rem;
+            color: #ffe7c3;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 0.9rem;
+            flex-wrap: wrap;
+        }
+
+        .section {
+            padding: 4.4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            margin-bottom: 0.5rem;
+            color: var(--choco);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin: 0 auto 2rem;
+            color: var(--text-soft);
+            max-width: 680px;
+            line-height: 1.7;
+        }
+
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .highlight-card {
+            background: linear-gradient(180deg, #fffaf1, #fff2dd);
+            border-radius: 18px;
+            border: 1px solid rgba(184, 90, 32, 0.2);
+            padding: 1.1rem;
+            box-shadow: 0 8px 18px var(--shadow);
+        }
+
+        .highlight-card i {
+            color: var(--caramelo);
+            font-size: 1.3rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .highlight-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .highlight-card p {
+            color: var(--text-soft);
+        }
+
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.1rem;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .catalog-item {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid rgba(184, 90, 32, 0.18);
+            box-shadow: 0 12px 22px var(--shadow);
+            position: relative;
+            transform: translateY(0);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            animation: revealUp 0.55s ease both;
+        }
+
+        .catalog-item:nth-child(2n) {
+            animation-delay: 0.08s;
+        }
+
+        .catalog-item:nth-child(3n) {
+            animation-delay: 0.16s;
+        }
+
+        .catalog-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 30px rgba(90, 42, 21, 0.24);
+        }
+
+        .catalog-item img {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .catalog-tag {
+            position: absolute;
+            right: 0.8rem;
+            bottom: 0.8rem;
+            background: rgba(50, 25, 13, 0.78);
+            color: #ffe8c2;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            padding: 0.25rem 0.6rem;
+        }
+
+        .contact-box {
+            max-width: 860px;
+            margin: 0 auto;
+            text-align: center;
+            background: linear-gradient(155deg, #fff5e4, #ffe7c4);
+            border: 1px solid rgba(184, 90, 32, 0.24);
+            border-radius: 22px;
+            padding: 2rem 1.2rem;
+            box-shadow: 0 14px 28px var(--shadow);
+        }
+
+        .contact-box h2 {
+            font-size: clamp(1.8rem, 3.8vw, 2.5rem);
+            margin-bottom: 0.8rem;
+            color: var(--choco);
+        }
+
+        .contact-box p {
+            color: var(--text-soft);
+            margin-bottom: 1.1rem;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.2rem 1rem 2.8rem;
+            color: var(--text-soft);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            right: 1.2rem;
+            bottom: 1.2rem;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: #25d366;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 2rem;
+            box-shadow: 0 12px 22px rgba(37, 211, 102, 0.35);
+            transition: transform 0.2s ease;
+            z-index: 999;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+        }
+
+        @keyframes revealUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .navbar {
+                flex-wrap: wrap;
+                gap: 0.65rem;
+            }
+
+            .mobile-nav-toggle {
+                display: inline-flex;
+                order: 2;
+            }
+
+            .nav-actions {
+                order: 3;
+                margin-left: auto;
+            }
+
+            .nav-links {
+                order: 4;
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                gap: 0.4rem;
+                padding: 0.4rem;
+                border-radius: 12px;
+                background: rgba(255, 251, 244, 0.9);
+                border: 1px solid rgba(184, 90, 32, 0.2);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.6rem 0.7rem;
+                border-radius: 9px;
+            }
+
+            .nav-links a:hover {
+                background: rgba(184, 90, 32, 0.08);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                padding: 0.8rem 4%;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .nav-actions {
+                gap: 0.5rem;
+            }
+
+            .btn {
+                padding: 0.62rem 0.95rem;
+                font-size: 0.86rem;
+            }
+
+            .hero {
+                padding-top: 7.2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                line-height: 1.6;
+            }
+
+            .catalog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .catalog-item img {
+                min-height: 220px;
+            }
+
+            .contact-box {
+                padding: 1.25rem 0.9rem;
+            }
+
+            .whatsapp-float {
+                width: 56px;
+                height: 56px;
+                right: 0.85rem;
+                bottom: 0.85rem;
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .btn {
+                width: 100%;
+            }
+
+            .hero-btns {
+                width: 100%;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="#inicio" class="logo">
+            <i class="fas fa-cookie-bite"></i>
+            Obleas & Botanas
+        </a>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#catalogo">Catalogo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="nav-actions">
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <span class="badge">Dulces mexicanos con sabor casero</span>
+            <h1>Catalogo que se antoja desde la <span>primera vista</span></h1>
+            <p>Explora nuestras obleas, gomitas, botanas y especialidades. Cada producto esta pensado para que se vea
+                bonito, se disfrute y te den ganas de pedir de inmediato.</p>
+            <div class="hero-btns">
+                <a href="#catalogo" class="btn btn-main"><i class="fas fa-images"></i> Ver catalogo completo</a>
+                <a href="https://wa.me/525665346174?text=Hola%2C%20quiero%20informacion%20de%20sus%20dulces"
+                    class="btn btn-soft" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp"></i> Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Por que nos eligen</h2>
+        <p class="section-subtitle">Combinamos recetas tradicionales, presentacion cuidada y un trato cercano para que
+            cada venta se convierta en cliente recurrente.</p>
+        <div class="highlights">
+            <article class="highlight-card">
+                <i class="fas fa-candy-cane"></i>
+                <h3>Dulces irresistibles</h3>
+                <p>Sabores clasicos y modernos para todos los antojos.</p>
+            </article>
+            <article class="highlight-card">
+                <i class="fas fa-layer-group"></i>
+                <h3>Catalogo visual</h3>
+                <p>Fotos claras y bonitas para que el cliente vea rapido lo que le gusta.</p>
+            </article>
+            <article class="highlight-card">
+                <i class="fas fa-truck-fast"></i>
+                <h3>Atencion agil</h3>
+                <p>Te respondemos por WhatsApp para pedidos y distribucion.</p>
+            </article>
+            <article class="highlight-card">
+                <i class="fas fa-heart"></i>
+                <h3>Sabor con tradicion</h3>
+                <p>Productos hechos para compartir en familia y negocio.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="catalogo" class="section">
+        <h2 class="section-title">Nuestro catalogo</h2>
+        <p class="section-subtitle">Estas son las imagenes que antes estaban en el administrador. Ahora quedan visibles
+            en la landing para que tu pagina principal se vea completa y atractiva.</p>
+        <div id="catalog-grid" class="catalog-grid"></div>
+    </section>
+
+    <section id="contacto" class="section">
+        <div class="contact-box">
+            <h2>Listo para tu pedido?</h2>
+            <p>Escribenos al WhatsApp <strong>56 6534 6174</strong> y te compartimos precios, disponibilidad y opciones
+                para distribuir.</p>
+            <a href="https://wa.me/525665346174?text=Hola%2C%20quiero%20hacer%20un%20pedido"
+                class="btn btn-main" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i> Hablar por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Obleas & Botanas. Hecho con sabor tradicional.</p>
+    </footer>
+
+    <a href="https://wa.me/525665346174?text=Hola%2C%20quiero%20informacion%20de%20sus%20productos"
+        class="whatsapp-float" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const catalogImages = [
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0001.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0002.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0003.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0004.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0005.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0006.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0007.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0008.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0009.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0010.jpg',
+            'Documento A4 Catálogo De Joyería Elegante Beige_pages-to-jpg-0011.jpg'
+        ];
+
+        const grid = document.getElementById('catalog-grid');
+        grid.innerHTML = catalogImages.map((name, idx) => `
+            <article class="catalog-item">
+                <img src="assets/${encodeURIComponent(name)}" alt="Catalogo Obleas y Botanas pagina ${idx + 1}" loading="lazy">
+                <span class="catalog-tag">Catalogo ${idx + 1}</span>
+            </article>
+        `).join('');
+
+        const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        function closeMobileMenu() {
+            navLinks.classList.remove('open');
+            mobileNavToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        mobileNavToggle.addEventListener('click', () => {
+            const isOpen = navLinks.classList.toggle('open');
+            mobileNavToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 900) {
+                closeMobileMenu();
+            }
+        });
+    </script>
+
+</body>
+
+</html>

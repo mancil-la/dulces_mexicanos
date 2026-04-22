@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión | Obleas y Botanas Premium</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <img src="assets/logo.png" alt="Obleas & Botanas Logo" class="login-logo"
+                onerror="this.src='https://cdn-icons-png.flaticon.com/512/8157/8157147.png'">
+            <h2>Obleas & Botanas</h2>
+            <p class="subtitle">Inventario y Distribución</p>
+        </div>
+
+        <form id="login-form">
+            <div id="error-message" class="error-message hidden"></div>
+
+            <div class="form-group">
+                <input type="text" id="usuario" class="form-control" placeholder="Usuario" required
+                    autocomplete="username">
+                <i class="fas fa-user"></i>
+            </div>
+
+            <div class="form-group">
+                <input type="password" id="password" class="form-control" placeholder="Contraseña" required
+                    autocomplete="current-password">
+                <i class="fas fa-lock"></i>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Iniciar Sesión <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+            </button>
+
+            <a href="index.html" class="back-link">
+                <i class="fas fa-home"></i> Volver al inicio
+            </a>
+        </form>
+    </div>
+
+    <script>
+        if (window.location.protocol === 'file:') {
+            alert('❌ ERROR AL ABRIR EL ARCHIVO.\n\nNo debes abrir este archivo con doble clic. \n\nPara que el inicio de sesión funcione conectado a la base de datos, debes abrir tu navegador y escribir: \n\nhttp://localhost/obleas_final/login.html');
+        }
+    </script>
+    <script src="js/login.js?v=2"></script>
+</body>
+
+</html>

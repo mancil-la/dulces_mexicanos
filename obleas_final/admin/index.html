@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Indice del Proyecto</title>
+    <style>
+        :root {
+            --bg: #0f111a;
+            --panel: #151a2e;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #f59e0b;
+            --border: rgba(255, 255, 255, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at 20% 10%, rgba(245, 158, 11, 0.18), transparent 35%),
+                radial-gradient(circle at 80% 30%, rgba(99, 102, 241, 0.18), transparent 35%),
+                var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            padding: 2.5rem 5%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2rem;
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        main {
+            padding: 2rem 5% 4rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1rem 1.25rem;
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin: 0 0 0.75rem 0;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .list a {
+            color: var(--text);
+            text-decoration: none;
+            display: inline-block;
+            padding: 0.35rem 0.6rem;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .list a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .note {
+            margin-top: 2rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .back-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Indice del proyecto</h1>
+        <p>Acceso rapido a carpetas y archivos principales del sitio.</p>
+    </header>
+
+    <main>
+        <div class="grid">
+            <section class="card">
+                <h2>Carpetas</h2>
+                <ul class="list">
+                    <li><a href="../api/">api/</a></li>
+                    <li><a href="../assets/">assets/</a></li>
+                    <li><a href="../css/">css/</a></li>
+                    <li><a href="../js/">js/</a></li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Paginas</h2>
+                <ul class="list">
+                    <li><a href="../index.html">index.html</a> (Landing page)</li>
+                    <li><a href="../panel.html">panel.html</a> (Sistema de gestión)</li>
+                    <li><a href="../login.html">login.html</a></li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Archivos</h2>
+                <ul class="list">
+                    <li><a href="../database.sql">database.sql</a></li>
+                    <li><a href="../dummy.txt">dummy.txt</a></li>
+                </ul>
+            </section>
+        </div>
+
+        <p class="note">
+            <a class="back-link" href="../index.html">Volver a la landing</a>
+        </p>
+    </main>
+</body>
+
+</html>

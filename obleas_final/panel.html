@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestión - Obleas y Botanas</title>
+    <link rel="stylesheet" href="css/styles.css?v=7">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="assets/logo.png" alt="Obleas & Botanas Logo" class="sidebar-logo">
+                <h2>Obleas & Botanas</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-section="ventas">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Nueva Venta</span>
+                </a>
+                <a href="#" class="menu-item" data-section="productos">
+                    <i class="fas fa-box"></i>
+                    <span>Inventario</span>
+                </a>
+                <a href="#" class="menu-item" data-section="historial">
+                    <i class="fas fa-history"></i>
+                    <span>Historial Ventas</span>
+                </a>
+                <a href="#" class="menu-item" data-section="trabajadores">
+                    <i class="fas fa-users"></i>
+                    <span>Trabajadores</span>
+                </a>
+                <a href="#" class="menu-item" data-section="reportes">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reportes</span>
+                </a>
+                <a href="#" class="menu-item" data-section="asignar-stock" id="menu-asignar-stock">
+                    <i class="fas fa-dolly"></i>
+                    <span>Asignar Stock</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div id="mobile-menu-backdrop" class="mobile-menu-backdrop"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button id="menu-toggle" class="btn btn-secondary menu-toggle" type="button" aria-label="Abrir menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <span id="fecha-actual"></span>
+                    <button onclick="cerrarSesion()" class="btn btn-danger logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Salir
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-productos">0</h3>
+                            <p>Productos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-trabajadores">0</h3>
+                            <p>Trabajadores Activos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-ventas-hoy">0</h3>
+                            <p>Ventas Hoy</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-total-hoy">$0.00</h3>
+                            <p>Total Hoy</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-toolbar">
+                            <h3>Ventas por Trabajador</h3>
+                            <div class="chart-toolbar-controls">
+                                <select id="filtro-periodo-ventas" class="form-control">
+                                    <option value="hoy">Hoy</option>
+                                    <option value="semana" selected>Esta Semana</option>
+                                    <option value="mes">Este Mes</option>
+                                    <option value="personalizado">Personalizado</option>
+                                </select>
+                                <input type="date" id="fecha-inicio-ventas" class="form-control" style="display: none;">
+                                <input type="date" id="fecha-fin-ventas" class="form-control" style="display: none;">
+                                <button id="btn-aplicar-filtro-ventas" class="btn btn-sm btn-primary" style="display: none;">
+                                    <i class="fas fa-filter"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="ventas-trabajador-chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Productos Más Vendidos</h3>
+                        <div id="productos-vendidos-chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Nueva Venta Section -->
+            <section id="ventas" class="content-section">
+                <div class="venta-container">
+                    <div class="venta-form">
+                        <h3>Pedido</h3>
+                        <div class="form-group">
+                            <label for="trabajador-select">Trabajador:</label>
+                            <select id="trabajador-select" class="form-control">
+                                <option value="">Seleccionar trabajador...</option>
+                            </select>
+                        </div>
+
+                        <div class="venta-tools">
+                            <div class="venta-search">
+                                <i class="fas fa-search"></i>
+                                <input id="venta-buscar" class="form-control" type="text"
+                                    placeholder="Buscar producto (ej. obleas, papitas...)" autocomplete="off">
+                            </div>
+                            <div id="venta-categorias" class="venta-categorias"></div>
+                        </div>
+
+                        <div id="venta-productos-grid" class="venta-productos-grid">
+                            <div class="text-center text-light">Cargando productos...</div>
+                        </div>
+                    </div>
+
+                    <div class="venta-resumen">
+                        <div class="venta-resumen-header">
+                            <h3>Resumen de Venta</h3>
+                            <label class="venta-autoprint">
+                                <input type="checkbox" id="auto-print" checked>
+                                <span>Imprimir automático</span>
+                            </label>
+                        </div>
+                        <div id="productos-venta-lista"></div>
+                        <div class="total-venta">
+                            <h2>Total: $<span id="total-venta">0.00</span></h2>
+                        </div>
+                        <div class="venta-actions">
+                            <button class="btn btn-success btn-block" onclick="completarVenta()">
+                                <i class="fas fa-check"></i> Completar Venta
+                            </button>
+                            <button class="btn btn-secondary btn-block" onclick="cancelarVenta()">
+                                <i class="fas fa-times"></i> Cancelar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Productos Section -->
+            <section id="productos" class="content-section">
+                <div class="section-header">
+                    <button class="btn btn-primary" onclick="mostrarModalProducto()">
+                        <i class="fas fa-plus"></i> Nuevo Producto
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Stock</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productos-tabla">
+                            <tr>
+                                <td colspan="6" class="text-center">Cargando productos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Historial Section -->
+            <section id="historial" class="content-section">
+                <div class="section-header">
+                    <div class="filter-group">
+                        <select id="filtro-trabajador" class="form-control">
+                            <option value="">Todos los trabajadores</option>
+                        </select>
+                        <input type="date" id="filtro-fecha-inicio" class="form-control">
+                        <input type="date" id="filtro-fecha-fin" class="form-control">
+                        <button class="btn btn-primary" onclick="filtrarVentas()">
+                            <i class="fas fa-filter"></i> Filtrar
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Trabajador</th>
+                                <th>Total</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ventas-tabla">
+                            <tr>
+                                <td colspan="5" class="text-center">Cargando ventas...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Trabajadores Section -->
+            <section id="trabajadores" class="content-section">
+                <div class="section-header">
+                    <button class="btn btn-primary" onclick="mostrarModalTrabajador()">
+                        <i class="fas fa-user-plus"></i> Nuevo Trabajador
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Usuario</th>
+                                <th>Rol</th>
+                                <th>Teléfono</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trabajadores-tabla">
+                            <tr>
+                                <td colspan="7" class="text-center">Cargando trabajadores...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Reportes Section -->
+            <section id="reportes" class="content-section">
+                <div class="reportes-grid">
+                    <div class="reporte-card">
+                        <h3>Ventas por Trabajador</h3>
+                        <div class="form-group">
+                            <label>Fecha Inicio:</label>
+                            <input type="date" id="reporte-fecha-inicio" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha Fin:</label>
+                            <input type="date" id="reporte-fecha-fin" class="form-control">
+                        </div>
+                        <button class="btn btn-primary" onclick="generarReporteTrabajadores()">
+                            <i class="fas fa-chart-bar"></i> Generar Reporte
+                        </button>
+                        <div id="reporte-trabajadores-resultado"></div>
+                    </div>
+
+                    <div class="reporte-card">
+                        <h3>Productos Más Vendidos</h3>
+                        <div class="form-group">
+                            <label>Fecha Inicio:</label>
+                            <input type="date" id="productos-fecha-inicio" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha Fin:</label>
+                            <input type="date" id="productos-fecha-fin" class="form-control">
+                        </div>
+                        <button class="btn btn-primary" onclick="generarReporteProductos()">
+                            <i class="fas fa-chart-pie"></i> Generar Reporte
+                        </button>
+                        <div id="reporte-productos-resultado"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Asignar Stock Section -->
+            <section id="asignar-stock" class="content-section">
+                <div class="section-header">
+                    <div class="filter-group asignar-toolbar">
+                        <div class="asignar-worker-wrap">
+                            <label class="asignar-worker-label">Para:</label>
+                            <select id="asignar-trabajador-select" class="form-control"
+                                onchange="actualizarInterfazAsignacion()">
+                                <option value="">Seleccionar trabajador...</option>
+                            </select>
+                        </div>
+                        <div class="asignar-search-wrap">
+                            <input type="text" id="asignar-stock-buscar" class="form-control"
+                                placeholder="🔍 Buscar productos..." oninput="filtrarAsignacionMasiva()">
+                        </div>
+                        <button class="btn btn-primary btn-save-assign" onclick="guardarAsignacionMasiva()">
+                            <i class="fas fa-save"></i> Guardar Todo el Inventario
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Stock Global</th>
+                                <th>En su Inventario</th>
+                                <th class="col-assign-qty">Añadir Cant.</th>
+                            </tr>
+                        </thead>
+                        <tbody id="asignaciones-tabla-masiva">
+                            <tr>
+                                <td colspan="5" class="text-center">Seleccione un trabajador para gestionar su
+                                    inventario</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="asignar-actions">
+                    <button class="btn btn-secondary" onclick="mostrarHistorialEntregas()">
+                        <i class="fas fa-history"></i> Ver Entregas Anteriores
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal Producto -->
+    <div id="modal-producto" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-titulo">Nuevo Producto</h3>
+                <span class="close" onclick="cerrarModalProducto()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="producto-id">
+                <div class="form-group">
+                    <label for="producto-nombre">Nombre:</label>
+                    <input type="text" id="producto-nombre" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="producto-categoria">Categoría:</label>
+                    <select id="producto-categoria" class="form-control">
+                        <option value="Obleas">Obleas</option>
+                        <option value="Botanas">Botanas</option>
+                        <option value="Dulces">Dulces</option>
+                        <option value="Bebidas">Bebidas</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="producto-precio">Precio:</label>
+                    <input type="number" id="producto-precio" class="form-control" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="producto-stock">Stock:</label>
+                    <input type="number" id="producto-stock" class="form-control" min="0" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarModalProducto()">Cancelar</button>
+                <button class="btn btn-primary" onclick="guardarProducto()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Trabajador -->
+    <div id="modal-trabajador" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-trabajador-titulo">Nuevo Trabajador</h3>
+                <span class="close" onclick="cerrarModalTrabajador()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="trabajador-id">
+                <div class="form-group">
+                    <label for="trabajador-nombre">Nombre:</label>
+                    <input type="text" id="trabajador-nombre" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="trabajador-usuario">Usuario (login):</label>
+                    <input type="text" id="trabajador-usuario" class="form-control" autocomplete="off" required>
+                </div>
+                <div class="form-group">
+                    <label for="trabajador-password">Contraseña:</label>
+                    <input type="password" id="trabajador-password" class="form-control" autocomplete="new-password"
+                        placeholder="(Dejar en blanco para no cambiar)">
+                </div>
+                <div class="form-group">
+                    <label for="trabajador-rol">Rol:</label>
+                    <select id="trabajador-rol" class="form-control">
+                        <option value="trabajador">Trabajador</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="trabajador-telefono">Teléfono:</label>
+                    <input type="tel" id="trabajador-telefono" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="trabajador-activo">Estado:</label>
+                    <select id="trabajador-activo" class="form-control">
+                        <option value="1">Activo</option>
+                        <option value="0">Inactivo</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarModalTrabajador()">Cancelar</button>
+                <button class="btn btn-primary" onclick="guardarTrabajador()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Ticket -->
+    <div id="modal-ticket" class="modal">
+        <div class="modal-content ticket-modal">
+            <div class="modal-header">
+                <h3>Ticket de Venta</h3>
+                <span class="close" onclick="cerrarModalTicket()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="ticket-contenido"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="imprimirTicket()">
+                    <i class="fas fa-print"></i> Imprimir
+                </button>
+                <button class="btn btn-secondary" onclick="cerrarModalTicket()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal Editar Venta (solo admin) -->
+    <div id="modal-editar-venta" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Modificar Venta #<span id="editar-venta-id"></span></h3>
+                <span class="close" onclick="cerrarModalEditarVenta()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 0.75rem; color: #64748b;">
+                    <strong>Trabajador:</strong> <span id="editar-venta-trabajador"></span>
+                </p>
+                <div id="editar-venta-productos"></div>
+                <div class="total-venta" style="margin-top: 1rem;">
+                    <h2>Total: $<span id="editar-venta-total">0.00</span></h2>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarModalEditarVenta()">Cancelar</button>
+                <button class="btn btn-primary" onclick="guardarEdicionVenta()">
+                    <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Iframe oculto para impresión (Más compatible con Android) -->
+    <iframe id="iframe-impresion" style="display:none;"></iframe>
+
+    <!-- Modal Asignar Stock -->
+    <div id="modal-asignar" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Asignar Stock a Trabajador</h3>
+                <span class="close" onclick="cerrarModalAsignar()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Trabajador:</label>
+                    <select id="modal-asignar-trabajador" class="form-control" required>
+                        <option value="">Seleccionar...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Producto (Stock Global Disponible):</label>
+                    <select id="modal-asignar-producto" class="form-control" required>
+                        <option value="">Seleccionar...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Cantidad a entregar:</label>
+                    <input type="number" id="modal-asignar-cantidad" class="form-control" min="1" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarModalAsignar()">Cancelar</button>
+                <button class="btn btn-primary" onclick="guardarAsignacion()">Confirmar Entrega</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Historial Entregas -->
+    <div id="modal-historial-entregas" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Historial de Entregas</h3>
+                <span class="close" onclick="cerrarModalHistorial()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="historial-entregas-lista" class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Total Variedades</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-historial-entregas"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detalle Entrega para Repetir -->
+    <div id="modal-detalle-entrega" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Detalle de Entrega Anterior</h3>
+                <span class="close" onclick="cerrarModalDetalleEntrega()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>¿Deseas cargar estas mismas cantidades al trabajador ahora?</p>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Cantidad que se entregó</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-detalle-entrega"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="cerrarModalDetalleEntrega()">Cancelar</button>
+                <button class="btn btn-primary" id="btn-repetir-entrega">
+                    <i class="fas fa-copy"></i> Cargar al trabajador ahora
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.v2.js?v=8"></script>
+</body>
+
+</html>
